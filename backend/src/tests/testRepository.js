@@ -1,8 +1,7 @@
 import mongoose from "mongoose";
+import connectDatabase from "../database/connection.js";
+import UrlRepository from "../repositories/urlRepository.js";
 
-import connectDatabase from "./database/connection.js";
-
-import UrlRepository from "./repositories/urlRepository.js";
 
 const runTest = async () => {
   await connectDatabase();

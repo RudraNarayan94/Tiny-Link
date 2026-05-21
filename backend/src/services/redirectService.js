@@ -6,8 +6,7 @@ class RedirectService {
   }
 
   async resolveShortCode(shortCode) {
-    const urlDocument =
-      await this.urlRepository.findByShortCode(
+    const urlDocument = await this.urlRepository.findByShortCode(
         shortCode
       );
 

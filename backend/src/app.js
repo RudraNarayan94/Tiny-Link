@@ -9,6 +9,7 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use("/", routes);
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);

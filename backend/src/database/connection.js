@@ -4,7 +4,11 @@ import logger from "../utils/logger.js";
 
 const connectDatabase = async () => {
   try {
-    await mongoose.connect(env.MONGODB_URI);
+    const uri = env.MONGODB_URI;
+    if (!uri) {
+      throw new Error("MONGODB_URI is not defined in .env");
+    }
+    await mongoose.connect(uri);
 
     logger.info("MongoDB connected successfully");
   } catch (error) {
