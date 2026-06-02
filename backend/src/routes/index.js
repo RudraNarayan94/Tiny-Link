@@ -1,14 +1,11 @@
 import { Router } from "express";
-import UrlController from "../controllers/urlController.js";
-import RedirectController from "../controllers/redirectController.js";
-import AnalyticsController from "../controllers/analyticsController.js";
+import urlRoutes from "./urlRoutes.js";
+import analyticsRoutes from "./analyticsRoutes.js";
+import redirectRoutes from "./redirectRoutes.js";
 
 const router = Router();
 
-const urlController = new UrlController();
-const redirectController = new RedirectController();
-const analyticsController = new AnalyticsController();
-
+// health check
 router.get("/health", (req, res) => {
   return res.status(200).json({
     success: true,
@@ -16,11 +13,10 @@ router.get("/health", (req, res) => {
   });
 });
 
-router.post("/urls", urlController.createShortUrl);
-router.get(
-  "/urls/:shortCode/analytics",
-  analyticsController.getAnalytics
-);
-router.get("/:shortCode", redirectController.resolveShortCode);
+// API Routes
+router.use("/api/v1", urlRoutes);
+router.use("/api/v1", analyticsRoutes);
+// Redirect Route (must stay last)
+router.use("/", redirectRoutes);
 
 export default router;
