@@ -1,20 +1,34 @@
 import UrlRepository from "../repositories/urlRepository.js";
+import UrlCache from "../cache/urlCache.js";
 
 class RedirectService {
   constructor() {
     this.urlRepository = new UrlRepository();
+    this.urlCache = new UrlCache();
   }
 
   async resolveShortCode(shortCode) {
-    const urlDocument = await this.urlRepository.findByShortCode(
-        shortCode
-      );
+    // Check Redis cache
+    const cachedLongUrl = await this.urlCache.get(shortCode);
+
+    if (cachedLongUrl) {
+      this.urlRepository
+        .incrementClicks(shortCode)
+        .catch(console.error);
+      return cachedLongUrl;
+    }
+
+    // Fallback to MongoDB
+    const urlDocument = await this.urlRepository.findByShortCode(shortCode);
 
     if (!urlDocument) {
       return null;
     }
 
-    // Fire-and-forget analytics update
+    // Warm Redis cache
+    await this.urlCache.set(shortCode,urlDocument.longUrl);
+
+    // Async analytics
     this.urlRepository
       .incrementClicks(shortCode)
       .catch(console.error);
