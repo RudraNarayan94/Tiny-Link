@@ -1,28 +1,27 @@
 import UrlService from "../services/urlService.js";
+import asyncHandler from "../middleware/asyncHandler.js";
+import { createUrlSchema } from "../dto/createUrlDto.js";
+import {successResponse} from "../utils/response.js";
 
 class UrlController {
   constructor() {
     this.urlService = new UrlService();
   }
 
-  createShortUrl = async (req, res) => {
-    const { longUrl } = req.body ?? req.query ?? {};
+  createShortUrl = asyncHandler(
+    async (req, res) => {
+      // validate request body
+      const validatedData = createUrlSchema.parse(req.body);
+      const result = await this.urlService.createShortUrl(validatedData.longUrl);
 
-    if (!longUrl) {
-      return res.status(400).json({
-        success: false,
-        message: "longUrl is required",
+      return successResponse({
+        res,
+        data: result,
+        message: "Short URL created successfully",
+        statusCode: 201,
       });
     }
-
-    const result = await this.urlService.createShortUrl(longUrl);
-
-    return res.status(201).json({
-      success: true,
-      message: "Short URL created successfully",
-      data: result,
-    });
-  };
+  );
 }
 
 export default UrlController;
