@@ -20,7 +20,7 @@ class UrlRepository {
     return Url.findByIdAndUpdate(
       id,
       { shortCode },
-      { new: true }
+      { returnDocument: "after" }
     );
   }
 
@@ -33,7 +33,7 @@ class UrlRepository {
           lastAccessedAt: new Date(),
         },
       },
-      { new: true }
+      { returnDocument: "after" }
     );
   }
 
