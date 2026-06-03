@@ -48,7 +48,7 @@ class UrlRepository {
         createdAt: 1,
         lastAccessedAt: 1,
       }
-    );
+    ).lean();
   }
 }
 
