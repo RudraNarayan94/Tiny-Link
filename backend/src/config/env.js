@@ -2,6 +2,14 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
+const requiredEnvVariables = ["MONGODB_URI","REDIS_URL"];
+
+requiredEnvVariables.forEach((key) => {
+  if (!process.env[key]) {
+    throw new Error(`Missing environment variable: ${key}`);
+  }
+});
+
 const env = {
   PORT: process.env.PORT || 3000,
   BASE_URL: process.env.BASE_URL || "http://localhost:3000",
@@ -11,3 +19,6 @@ const env = {
 };
 
 export default env;
+
+
+
