@@ -9,11 +9,11 @@ class UrlRepository {
   }
 
   async findByLongUrl(longUrl) {
-    return Url.findOne({ longUrl });
+    return Url.findOne({ longUrl }).lean();
   }
 
   async findByShortCode(shortCode) {
-    return Url.findOne({ shortCode });
+    return Url.findOne({ shortCode }).lean();
   }
 
   async updateShortCode(id, shortCode) {
