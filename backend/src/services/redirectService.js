@@ -1,5 +1,8 @@
 import UrlRepository from "../repositories/urlRepository.js";
 import UrlCache from "../cache/urlCache.js";
+import { publishEvent } from "../kafka/producer.js";
+import { KAFKA_TOPICS } from "../kafka/kafkaTopics.js";
+import logger from "../utils/logger.js";
 
 class RedirectService {
   constructor() {
@@ -12,26 +15,28 @@ class RedirectService {
     const cachedLongUrl = await this.urlCache.get(shortCode);
 
     if (cachedLongUrl) {
-      this.urlRepository
-        .incrementClicks(shortCode)
-        .catch(console.error);
+      // Fire-and-forget background analytics event
+      publishEvent({
+        topic: KAFKA_TOPICS.ANALYTICS_CLICK,
+        message: { shortCode, clickedAt: new Date() },
+      }).catch(err => logger.error(err));;
+
       return cachedLongUrl;
     }
 
     // Fallback to MongoDB
-    const urlDocument = await this.urlRepository.findByShortCode(shortCode);
-
-    if (!urlDocument) {
-      return null;
-    }
+    const urlDocument = await this.urlRepository.findByShortCode(shortCode);2. 
+    if (!urlDocument) return null;
+    
 
     // Warm Redis cache
     await this.urlCache.set(shortCode,urlDocument.longUrl);
 
-    // Async analytics
-    this.urlRepository
-      .incrementClicks(shortCode)
-      .catch(console.error);
+    // Fire-and-forget background analytics event
+    publishEvent({
+      topic: KAFKA_TOPICS.ANALYTICS_CLICK,
+      message: { shortCode, clickedAt: new Date() },
+    }).catch(err => logger.error(err));
 
     return urlDocument.longUrl;
   }

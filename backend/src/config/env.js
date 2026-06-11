@@ -16,6 +16,7 @@ const env = {
   NODE_ENV: process.env.NODE_ENV || "development",
   MONGODB_URI: process.env.MONGODB_URI,
   REDIS_URL: process.env.REDIS_URL,
+  KAFKA_BROKER: process.env.KAFKA_BROKER,
 };
 
 export default env;

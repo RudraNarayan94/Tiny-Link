@@ -4,7 +4,11 @@ const logger = {
   },
 
   error: (message) => {
-    console.error(`[ERROR] ${message}`);
+    if (message instanceof Error) {
+      console.error(`[ERROR] ${message.message}\nStack: ${message.stack}`);
+    } else {
+      console.error(`[ERROR] ${message}`);
+    }
   },
 
   warn: (message) => {
