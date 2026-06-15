@@ -25,6 +25,11 @@ const urlSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+
+    expiresAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: {

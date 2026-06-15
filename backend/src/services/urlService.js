@@ -9,29 +9,38 @@ class UrlService {
     this.urlCache = new UrlCache();
   }
 
-  async createShortUrl(longUrl) {
+  async createShortUrl(longUrl, ttlDays = null) {
     //Deduplication check
     const existingUrl = await this.urlRepository.findByLongUrl(longUrl);
 
     if (existingUrl) {
       return {
         shortCode: existingUrl.shortCode,
-        shortUrl:`${process.env.BASE_URL}/${existingUrl.shortCode}`,
+        shortUrl: `${process.env.BASE_URL}/${existingUrl.shortCode}`,
       };
     }
 
+    let expiresAt = null;
+    if (ttlDays) {
+      expiresAt = new Date(Date.now() + ttlDays * 24 * 60 * 60 * 1000);
+    }
+
     // Create Mongo document
-    const createdUrl = await this.urlRepository.create(longUrl);
+    const createdUrl = await this.urlRepository.create(longUrl, expiresAt);
     // Generate short code
     const shortCode = this.shortCodeGenerator.generate(createdUrl._id.toString());
     // Update document
     await this.urlRepository.updateShortCode(createdUrl._id, shortCode);
-    // Add to cache 
-    await this.urlCache.set(shortCode,longUrl);
+    // Add to cache
+    const cacheEntry = {
+      longUrl,
+      expiresAt,
+    };
+    await this.urlCache.set(shortCode, JSON.stringify(cacheEntry));
 
     return {
       shortCode,
-      shortUrl:`${process.env.BASE_URL}/${shortCode}`,
+      shortUrl: `${process.env.BASE_URL}/${shortCode}`,
     };
   }
 }

@@ -12,7 +12,8 @@ class UrlController {
     async (req, res) => {
       // validate request body
       const validatedData = createUrlSchema.parse(req.body);
-      const result = await this.urlService.createShortUrl(validatedData.longUrl);
+      const { longUrl, ttlDays } = validatedData;
+      const result = await this.urlService.createShortUrl(longUrl, ttlDays);
 
       return successResponse({
         res,

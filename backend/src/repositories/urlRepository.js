@@ -1,10 +1,11 @@
 import Url from "../database/models/urlModel.js";
 
 class UrlRepository {
-  async create(longUrl) {
+  async create(longUrl, expiresAt = null) {
     return Url.create({
       longUrl,
       shortCode: "", 
+      expiresAt,
     });
   }
 

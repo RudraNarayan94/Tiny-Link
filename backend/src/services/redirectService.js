@@ -12,33 +12,46 @@ class RedirectService {
 
   async resolveShortCode(shortCode) {
     // Check Redis cache
-    const cachedLongUrl = await this.urlCache.get(shortCode);
+    const cachedData = await this.urlCache.get(shortCode);
 
-    if (cachedLongUrl) {
+    if (cachedData) {
+      const { longUrl, expiresAt } = JSON.parse(cachedData);
+
+      if (expiresAt && new Date(expiresAt) < new Date()) {
+        return { expired: true };
+      }
+
       // Fire-and-forget background analytics event
       publishEvent({
         topic: KAFKA_TOPICS.ANALYTICS_CLICK,
         message: { shortCode, clickedAt: new Date() },
-      }).catch(err => logger.error(err));;
+      }).catch((err) => logger.error(err));
 
-      return cachedLongUrl;
+      return { longUrl };
     }
 
     // Fallback to MongoDB
-    const urlDocument = await this.urlRepository.findByShortCode(shortCode);2. 
+    const urlDocument = await this.urlRepository.findByShortCode(shortCode);
     if (!urlDocument) return null;
-    
+
+    if (urlDocument.expiresAt && urlDocument.expiresAt < new Date()) {
+      return { expired: true };
+    }
 
     // Warm Redis cache
-    await this.urlCache.set(shortCode,urlDocument.longUrl);
+    const cacheEntry = {
+      longUrl: urlDocument.longUrl,
+      expiresAt: urlDocument.expiresAt,
+    };
+    await this.urlCache.set(shortCode, JSON.stringify(cacheEntry));
 
     // Fire-and-forget background analytics event
     publishEvent({
       topic: KAFKA_TOPICS.ANALYTICS_CLICK,
       message: { shortCode, clickedAt: new Date() },
-    }).catch(err => logger.error(err));
+    }).catch((err) => logger.error(err));
 
-    return urlDocument.longUrl;
+    return { longUrl: urlDocument.longUrl };
   }
 }
 

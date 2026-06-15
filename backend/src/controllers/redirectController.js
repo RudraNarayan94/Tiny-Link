@@ -11,16 +11,25 @@ class RedirectController {
     async (req, res) => {
       // validate request param
       const validatedData = shortCodeSchema.parse(req.params);
-      const longUrl = await this.redirectService.resolveShortCode(validatedData.shortCode);
+      const result = await this.redirectService.resolveShortCode(
+        validatedData.shortCode
+      );
 
-      if (!longUrl) {
+      if (!result) {
         return res.status(404).json({
           success: false,
           message: "Short URL not found",
         });
       }
-      
-      return res.redirect(longUrl);
+
+      if (result.expired) {
+        return res.status(410).json({
+          success: false,
+          message: "Link expired",
+        });
+      }
+
+      return res.redirect(result.longUrl);
     }
   );
 }
