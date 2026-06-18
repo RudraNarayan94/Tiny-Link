@@ -6,6 +6,9 @@ import rateLimit from "express-rate-limit";
 import routes from "./routes/index.js";
 import errorMiddleware from "./middleware/errorMiddleware.js";
 import notFoundMiddleware from "./middleware/notFoundMiddleware.js";
+import cookieParser from "cookie-parser";
+import passport from "passport";
+import "./auth/googleStrategy.js";
 
 const app = express();
 
@@ -18,6 +21,9 @@ app.use(cors());
 // JSON & URL-encoded parsers
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+
+app.use(passport.initialize());
 
 // Request logging
 app.use(morgan("dev"));

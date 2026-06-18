@@ -1,16 +1,21 @@
 import Url from "../database/models/urlModel.js";
 
 class UrlRepository {
-  async create(longUrl, expiresAt = null) {
+  async create(longUrl, expiresAt = null, ownerId = null) {
     return Url.create({
       longUrl,
       shortCode: "", 
       expiresAt,
+      ownerId,
     });
   }
 
   async findByLongUrl(longUrl) {
     return Url.findOne({ longUrl }).lean();
+  }
+
+  async findByOwnerId(ownerId) {
+    return Url.find({ ownerId }).lean();
   }
 
   async findByShortCode(shortCode) {

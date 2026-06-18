@@ -26,6 +26,11 @@ const urlSchema = new mongoose.Schema(
       default: null,
     },
 
+    ownerId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+    },
+
     expiresAt: {
       type: Date,
       default: null,

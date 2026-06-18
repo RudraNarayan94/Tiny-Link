@@ -2,18 +2,24 @@ import UrlService from "../services/urlService.js";
 import asyncHandler from "../middleware/asyncHandler.js";
 import { createUrlSchema } from "../dto/createUrlDto.js";
 import {successResponse} from "../utils/response.js";
+import { protect }from "../middleware/authMiddleware.js";
 
 class UrlController {
   constructor() {
     this.urlService = new UrlService();
   }
 
-  createShortUrl = asyncHandler(
-    async (req, res) => {
+  createShortUrl = [
+    protect,
+    asyncHandler(async (req, res) => {
       // validate request body
       const validatedData = createUrlSchema.parse(req.body);
       const { longUrl, ttlDays } = validatedData;
-      const result = await this.urlService.createShortUrl(longUrl, ttlDays);
+      const result = await this.urlService.createShortUrl(
+        longUrl,
+        ttlDays,
+        req.user._id
+      );
 
       return successResponse({
         res,
@@ -21,8 +27,20 @@ class UrlController {
         message: "Short URL created successfully",
         statusCode: 201,
       });
-    }
-  );
+    }),
+  ];
+
+  getUserUrls = [
+    protect,
+    asyncHandler(async (req, res) => {
+      const urls = await this.urlService.getUserUrls(req.user._id);
+      return successResponse({
+        res,
+        data: urls,
+        message: "User URLs fetched successfully",
+      });
+    }),
+  ];
 }
 
 export default UrlController;
