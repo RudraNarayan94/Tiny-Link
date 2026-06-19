@@ -1,8 +1,8 @@
 import jwt from "jsonwebtoken";
-import { JWT_SECRET } from "../config/env.js";
+import env  from "../config/env.js";
 
 export const generateToken = (res, userId) => {
-  const token = jwt.sign({ userId }, JWT_SECRET, {
+  const token = jwt.sign({ userId }, env.JWT_SECRET, {
     expiresIn: "7d",
   });
 
