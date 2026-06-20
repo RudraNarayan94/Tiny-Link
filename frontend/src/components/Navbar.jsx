@@ -17,6 +17,18 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Close mobile menu on Escape key
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === "Escape") {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, []);
+
   // Close mobile menu when link is clicked
   const handleNavClick = () => {
     setIsMobileMenuOpen(false);
@@ -39,9 +51,11 @@ const Navbar = () => {
         z-40
         transition-all
         duration-300
-        ${isScrolled ? "backdrop-blur-md bg-white/80 shadow-sm" : "bg-white"}
+        ${isScrolled 
+          ? "backdrop-blur-md bg-white/80 shadow-sm border-gray-200/50" 
+          : "bg-white border-gray-200"
+        }
         border-b
-        ${isScrolled ? "border-gray-200/50" : "border-gray-200"}
       `}
       style={{ height: "72px" }}
     >
@@ -49,10 +63,10 @@ const Navbar = () => {
         {/* Logo */}
         <Link
           to="/"
-          className="flex items-center gap-2 flex-shrink-0"
+          className="flex items-center gap-2 flex-shrink-0 hover:opacity-80 transition-opacity duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 rounded"
           onClick={handleNavClick}
         >
-          <div className="p-2 rounded-lg bg-primary-600 text-white">
+          <div className="p-2 rounded-lg bg-primary-600 text-white shadow-sm">
             <Link2 size={20} />
           </div>
           <span className="text-lg font-bold text-gray-900 hidden sm:inline">
@@ -77,6 +91,8 @@ const Navbar = () => {
                 group
                 transition-colors
                 duration-200
+                focus:outline-none
+                focus:text-primary-600
               "
             >
               {link.label}
@@ -89,6 +105,7 @@ const Navbar = () => {
                   h-0.5
                   bg-primary-600
                   group-hover:w-full
+                  focus:w-full
                   transition-all
                   duration-300
                 "
@@ -110,6 +127,11 @@ const Navbar = () => {
                 hover:text-primary-600
                 transition-colors
                 duration-200
+                focus:outline-none
+                focus:text-primary-600
+                focus:ring-2
+                focus:ring-primary-500
+                rounded
               "
             >
               Login
@@ -129,8 +151,9 @@ const Navbar = () => {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200"
+          className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500"
           aria-label="Toggle menu"
+          aria-expanded={isMobileMenuOpen}
         >
           {isMobileMenuOpen ? (
             <X size={24} className="text-gray-900" />
@@ -155,7 +178,9 @@ const Navbar = () => {
             shadow-lg
             animate-in
             fade-in
+            slide-in-from-top-2
             duration-200
+            z-50
           "
         >
           <div className="px-6 py-4 space-y-1">
@@ -175,6 +200,9 @@ const Navbar = () => {
                   rounded-lg
                   transition-colors
                   duration-200
+                  focus:outline-none
+                  focus:bg-gray-50
+                  focus:text-primary-600
                 "
                 onClick={handleNavClick}
               >
@@ -197,6 +225,9 @@ const Navbar = () => {
                   rounded-lg
                   transition-colors
                   duration-200
+                  focus:outline-none
+                  focus:bg-gray-50
+                  focus:text-primary-600
                 "
                 onClick={handleNavClick}
               >

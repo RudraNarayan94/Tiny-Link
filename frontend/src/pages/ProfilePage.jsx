@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
-import { Copy, BarChart3, Trash2, QrCode, LogOut } from "lucide-react";
+import { Copy, BarChart3, Trash2, QrCode, LogOut, Plus } from "lucide-react";
 import Button from "../components/Button";
 import Card from "../components/Card";
 import Badge from "../components/Badge";
 import Table from "../components/Table";
 import AnalyticsPopup from "../components/AnalyticsPopup";
+import UrlCreationModal from "../components/UrlCreationModal";
 import { copyToClipboard } from "../utils/copyToClipboard";
 
 const ProfilePage = () => {
@@ -13,6 +14,7 @@ const ProfilePage = () => {
   const [loading, setLoading] = useState(true);
   const [selectedUrl, setSelectedUrl] = useState(null);
   const [showAnalytics, setShowAnalytics] = useState(false);
+  const [showCreateModal, setShowCreateModal] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -87,6 +89,23 @@ const ProfilePage = () => {
   const handleViewAnalytics = (url) => {
     setSelectedUrl(url);
     setShowAnalytics(true);
+  };
+
+  const handleCreateSuccess = (newUrl) => {
+    setUrls([
+      {
+        id: urls.length + 1,
+        originalUrl: newUrl.originalUrl,
+        shortUrl: newUrl.shortUrl,
+        shortCode: newUrl.shortCode,
+        createdAt: new Date().toISOString().split("T")[0],
+        expirationDate: newUrl.expirationDate || null,
+        clickCount: 0,
+        status: "active",
+        lastAccessedAt: null,
+      },
+      ...urls,
+    ]);
   };
 
   const columns = [
@@ -219,17 +238,27 @@ const ProfilePage = () => {
               Manage your links and analytics
             </p>
           </div>
-          <Button
-            variant="ghost"
-            size="md"
-            onClick={() => {
-              // Handle logout
-              alert("Logout functionality will be implemented with auth");
-            }}
-          >
-            <LogOut size={18} className="mr-2" />
-            Logout
-          </Button>
+          <div className="flex items-center gap-3">
+            <Button
+              variant="primary"
+              size="md"
+              onClick={() => setShowCreateModal(true)}
+            >
+              <Plus size={18} className="mr-2" />
+              Create Link
+            </Button>
+            <Button
+              variant="ghost"
+              size="md"
+              onClick={() => {
+                // Handle logout
+                alert("Logout functionality will be implemented with auth");
+              }}
+            >
+              <LogOut size={18} className="mr-2" />
+              Logout
+            </Button>
+          </div>
         </div>
 
         {/* User Info Card */}
@@ -281,8 +310,9 @@ const ProfilePage = () => {
               <p className="text-gray-600 mb-4">No links created yet</p>
               <Button
                 variant="primary"
-                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                onClick={() => setShowCreateModal(true)}
               >
+                <Plus size={18} className="mr-2" />
                 Create Your First Link
               </Button>
             </div>
@@ -295,6 +325,13 @@ const ProfilePage = () => {
         isOpen={showAnalytics}
         onClose={() => setShowAnalytics(false)}
         url={selectedUrl}
+      />
+
+      {/* URL Creation Modal */}
+      <UrlCreationModal
+        isOpen={showCreateModal}
+        onClose={() => setShowCreateModal(false)}
+        onSuccess={handleCreateSuccess}
       />
     </div>
   );

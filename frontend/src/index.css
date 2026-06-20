@@ -20,4 +20,99 @@
   html {
     scroll-behavior: smooth;
   }
+
+  /* Accessibility: Focus visible styles */
+  *:focus-visible {
+    outline: 2px solid #7C3AED;
+    outline-offset: 2px;
+  }
+
+  /* Better selection styling */
+  ::selection {
+    background-color: #7C3AED;
+    color: white;
+  }
+
+  ::-moz-selection {
+    background-color: #7C3AED;
+    color: white;
+  }
+
+  /* Remove focus outline for mouse users (will be visible for keyboard users) */
+  *:focus {
+    outline: none;
+  }
+
+  /* Smooth transitions by default */
+  * {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  /* Utility animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInFromTop {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInFromBottom {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 300ms ease-out;
+  }
+
+  .animate-slide-in-top {
+    animation: slideInFromTop 300ms ease-out;
+  }
+
+  .animate-slide-in-bottom {
+    animation: slideInFromBottom 300ms ease-out;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
 }

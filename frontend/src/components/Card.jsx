@@ -17,7 +17,12 @@ const Card = forwardRef(({
         border-gray-200
         shadow-sm
         p-6
-        ${hoverable ? 'hover:shadow-md hover:border-gray-300 transition-all duration-200 cursor-pointer' : ''}
+        transition-all
+        duration-200
+        ${hoverable 
+          ? 'hover:shadow-md hover:border-primary-200 hover:-translate-y-1 cursor-pointer active:shadow-sm active:translate-y-0' 
+          : 'hover:shadow-md'
+        }
         ${className}
       `}
     >

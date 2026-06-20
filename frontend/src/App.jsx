@@ -4,6 +4,7 @@ import HomePage from "./pages/HomePage";
 import AnalyticsPage from "./pages/AnalyticsPage";
 import LoginPage from "./pages/LoginPage";
 import ProfilePage from "./pages/ProfilePage";
+import ImprintPage from "./pages/ImprintPage";
 
 const App = () => {
   return (
@@ -25,6 +26,10 @@ const App = () => {
           <Route
             path="/profile"
             element={<ProfilePage />}
+          />
+          <Route
+            path="/imprint"
+            element={<ImprintPage />}
           />
         </Route>
       </Routes>
