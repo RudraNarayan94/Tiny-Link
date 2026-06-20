@@ -22,6 +22,7 @@ const UrlForm = () => {
       setLoading(true);
       const data = await createShortUrl(longUrl);
       setResult(data);
+      setLongUrl("");
     } catch (error) {
       setError(
         error.response?.data?.message ||
@@ -33,7 +34,7 @@ const UrlForm = () => {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full space-y-4">
       <form
         onSubmit={handleSubmit}
         className="space-y-4"
@@ -43,18 +44,24 @@ const UrlForm = () => {
           onChange={(e) =>
             setLongUrl(e.target.value)
           }
-          placeholder="Enter your long URL"
+          placeholder="Paste your long URL here..."
+          type="url"
+          label="Long URL"
         />
 
         {error && (
-          <p className="text-red-400">
-            {error}
-          </p>
+          <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
+            <p className="text-red-700 text-sm">
+              {error}
+            </p>
+          </div>
         )}
 
         <Button
           type="submit"
           disabled={loading}
+          variant="primary"
+          size="lg"
           className="w-full"
         >
           {loading

@@ -1,11 +1,14 @@
-const Card = ({
+import { forwardRef } from 'react';
+
+const Card = forwardRef(({
   children,
   className = '',
   onClick,
   hoverable = false,
-}) => {
+}, ref) => {
   return (
     <div
+      ref={ref}
       onClick={onClick}
       className={`
         bg-white
@@ -21,6 +24,8 @@ const Card = ({
       {children}
     </div>
   );
-};
+});
+
+Card.displayName = 'Card';
 
 export default Card;

@@ -1,33 +1,48 @@
+import { useRef } from "react";
+import HeroSection from "../components/HeroSection";
+import FeatureGrid from "../components/FeatureGrid";
+import AnalyticsShowcase from "../components/AnalyticsShowcase";
+import TestimonialsSection from "../components/TestimonialsSection";
+import PricingSection from "../components/PricingSection";
 import UrlForm from "../components/UrlForm";
+import Card from "../components/Card";
 
 const HomePage = () => {
+  const urlFormRef = useRef(null);
+
+  const handleStartClick = () => {
+    urlFormRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <div className="
-      max-w-3xl
-      mx-auto
-      px-6
-      py-20
-    ">
-      <div className="text-center mb-12">
-        <h1 className="
-          text-5xl
-          font-bold
-          leading-tight
-        ">
-          Shorten your URLs
-          instantly.
-        </h1>
+    <div className="bg-white">
+      {/* Hero Section */}
+      <HeroSection onStartClick={handleStartClick} />
 
-        <p className="
-          text-slate-400
-          mt-4
-          text-lg
-        ">
-          Fast. Reliable. Production-inspired.
-        </p>
-      </div>
+      {/* URL Shortening Card */}
+      <section className="max-w-3xl mx-auto px-6 py-16 lg:py-20">
+        <Card className="p-8 shadow-lg" ref={urlFormRef}>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2 text-center">
+            Create a short URL
+          </h2>
+          <p className="text-gray-600 text-center mb-8">
+            Paste your long URL below to get started
+          </p>
+          <UrlForm />
+        </Card>
+      </section>
 
-      <UrlForm />
+      {/* Feature Grid */}
+      <FeatureGrid />
+
+      {/* Analytics Showcase */}
+      <AnalyticsShowcase />
+
+      {/* Testimonials */}
+      <TestimonialsSection />
+
+      {/* Pricing */}
+      <PricingSection />
     </div>
   );
 };

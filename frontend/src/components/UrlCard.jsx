@@ -1,7 +1,8 @@
-import { Copy, BarChart3 } from "lucide-react";
+import { Copy, BarChart3, QrCode } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import {copyToClipboard} from "../utils/copyToClipboard";
 import Button from "./Button";
+import Card from "./Card";
 
 const UrlCard = ({
   shortUrl,
@@ -18,51 +19,61 @@ const UrlCard = ({
   };
 
   return (
-    <div className="
-      bg-slate-900
-      border
-      border-slate-800
-      rounded-2xl
-      p-6
-      mt-6
-    ">
-      <p className="text-slate-400 mb-2">
-        Your short URL
-      </p>
+    <Card className="p-6 border-2 border-primary-200">
+      <div className="space-y-4">
+        <div>
+          <p className="text-sm font-medium text-gray-600 mb-1">
+            Your Short URL
+          </p>
+          <a
+            href={shortUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="
+              text-lg
+              font-semibold
+              text-primary-600
+              break-all
+              hover:text-primary-700
+              transition-colors
+              duration-200
+            "
+          >
+            {shortUrl}
+          </a>
+        </div>
 
-      <a
-        href={shortUrl}
-        target="_blank"
-        className="
-          text-blue-400
-          break-all
-          text-lg
-        "
-      >
-        {shortUrl}
-      </a>
-
-      <div className="flex gap-3 mt-6">
-        <Button onClick={handleCopy}>
-          <div className="flex items-center gap-2">
+        <div className="grid grid-cols-3 gap-3 pt-4 border-t border-gray-200">
+          <Button
+            variant="primary"
+            size="md"
+            onClick={handleCopy}
+            className="col-span-1"
+          >
             <Copy size={18} />
-            Copy
-          </div>
-        </Button>
+          </Button>
 
-        <Button
-          className="bg-slate-700 hover:bg-slate-600"
-          onClick={() =>
-            navigate(`/analytics/${shortCode}`)
-          }
-        >
-          <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="md"
+            className="col-span-1"
+          >
+            <QrCode size={18} />
+          </Button>
+
+          <Button
+            variant="ghost"
+            size="md"
+            onClick={() =>
+              navigate(`/analytics/${shortCode}`)
+            }
+            className="col-span-1"
+          >
             <BarChart3 size={18} />
-            Analytics
-          </div>
-        </Button>
+          </Button>
+        </div>
       </div>
-    </div>
+    </Card>
   );
 };
 
