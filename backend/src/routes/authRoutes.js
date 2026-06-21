@@ -8,8 +8,7 @@ const router = express.Router();
 
 router.get("/google", passport.authenticate("google", { scope: ["profile", "email"] }));
 
-router.get(
-  "/google/callback",
+router.get("/google/callback",
   passport.authenticate("google", { failureRedirect: "/login", session: false }),
   (req, res) => {
     generateToken(res, req.user._id);
@@ -17,13 +16,15 @@ router.get(
   }
 );
 
-router.get("/me", protect, (req, res) => {
-  successResponse({
-    res,
-    data: req.user,
-    message: "User data fetched successfully",
-  });
-});
+router.get("/me", 
+  protect, (req, res) => {
+    successResponse({
+      res,
+      data: req.user,
+      message: "User data fetched successfully",
+    });
+  }
+);
 
 router.post("/logout", (req, res) => {
   res.cookie("token", "", {
