@@ -6,9 +6,7 @@ class AnalyticsService {
   }
 
   async getAnalytics(shortCode) {
-    return this.urlRepository.findAnalytics(
-      shortCode
-    );
+    return this.urlRepository.findAnalytics(shortCode);
   }
 }
 

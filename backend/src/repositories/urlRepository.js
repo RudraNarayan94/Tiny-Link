@@ -39,8 +39,15 @@ class UrlRepository {
           lastAccessedAt: new Date(),
         },
       },
-      { returnDocument: "after" }
-    );
+      { 
+        returnDocument: "after",
+        projection: {
+          shortCode: 1,
+          clickCount: 1,
+          lastAccessedAt: 1,
+        },
+      }
+    ).lean();
   }
 
   async findAnalytics(shortCode) {

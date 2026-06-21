@@ -21,7 +21,7 @@ class RedirectService {
         return { expired: true };
       }
 
-      // Fire-and-forget background analytics event
+      // fire-and-forget 
       publishEvent({
         topic: KAFKA_TOPICS.ANALYTICS_CLICK,
         message: { shortCode, clickedAt: new Date() },
@@ -45,7 +45,7 @@ class RedirectService {
     };
     await this.urlCache.set(shortCode, JSON.stringify(cacheEntry));
 
-    // Fire-and-forget background analytics event
+    // fire-and-forget 
     publishEvent({
       topic: KAFKA_TOPICS.ANALYTICS_CLICK,
       message: { shortCode, clickedAt: new Date() },
