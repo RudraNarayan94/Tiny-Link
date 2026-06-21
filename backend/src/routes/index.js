@@ -15,10 +15,10 @@ router.get("/health", (req, res) => {
 });
 
 // API Routes
+router.use("/auth", authRoutes);
 router.use("/api/v1", urlRoutes);
 router.use("/api/v1", analyticsRoutes);
 // Redirect Route (must stay last)
 router.use("/", redirectRoutes);
-router.use("/auth", authRoutes);
 
 export default router;
