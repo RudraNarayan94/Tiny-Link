@@ -21,6 +21,7 @@ const env = {
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
   JWT_SECRET: process.env.JWT_SECRET,
   SERVER_URL: process.env.SERVER_URL,
+  CLIENT_URL: process.env.CLIENT_URL
 };
 
 export default env;

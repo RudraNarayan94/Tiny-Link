@@ -9,6 +9,7 @@ import notFoundMiddleware from "./middleware/notFoundMiddleware.js";
 import cookieParser from "cookie-parser";
 import passport from "passport";
 import "./auth/googleStrategy.js";
+import env from "../src/config/env.js";
 
 const app = express();
 
@@ -17,7 +18,7 @@ app.use(helmet());
 
 // Enable CORS
 app.use(cors({
-  origin: process.env.CLIENT_URL || "http://localhost:5173",
+  origin: env.CLIENT_URL || "http://localhost:5173",
   credentials: true,
 }));
 

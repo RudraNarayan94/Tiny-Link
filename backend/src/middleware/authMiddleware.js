@@ -15,9 +15,9 @@ export const protect = asyncHandler(async (req, res, next) => {
       req.user = await User.findById(decoded.userId).select("-password");
       next();
     } catch (error) {
-      throw new AppError("Not authorized, token failed", 401);
+      throw new AppError(401, "Not authorized, token failed");
     }
   } else {
-    throw new AppError("Not authorized, no token", 401);
+    throw new AppError(401, "Not authorized, no token");
   }
 });

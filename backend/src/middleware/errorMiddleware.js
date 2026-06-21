@@ -1,6 +1,7 @@
 import env from "../config/env.js";
 import logger from "../utils/logger.js";
 import { ZodError } from "zod";
+import AppError from "../utils/appError.js"
 
 const errorMiddleware = (err, req, res, next) => {
   logger.error(err.message);
@@ -22,11 +23,11 @@ const errorMiddleware = (err, req, res, next) => {
   }
 
   // handle custom AppError (with statusCode)
-  if (err.statusCode) {
+  if (err instanceof AppError) {
     return res.status(err.statusCode).json({
       success: false,
       message: err.message,
-      ...(env.NODE_ENV === "development" && { stack: err.stack }),
+      ...(err.errors && { errors: err.errors }),
     });
   }
 
