@@ -1,118 +1,40 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 @layer base {
   body {
-    margin: 0;
-    min-width: 320px;
-    min-height: 100vh;
-    background-color: #ffffff;
-    color: #111827;
-    font-family: Inter, system-ui, -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    padding-top: 72px;
+    @apply bg-slate-50 text-slate-900;
   }
-
-  * {
-    box-sizing: border-box;
+  
+  h1 {
+    @apply text-3xl font-bold;
   }
-
-  html {
-    scroll-behavior: smooth;
+  
+  h2 {
+    @apply text-2xl font-semibold;
   }
-
-  /* Accessibility: Focus visible styles */
-  *:focus-visible {
-    outline: 2px solid #7C3AED;
-    outline-offset: 2px;
-  }
-
-  /* Better selection styling */
-  ::selection {
-    background-color: #7C3AED;
-    color: white;
-  }
-
-  ::-moz-selection {
-    background-color: #7C3AED;
-    color: white;
-  }
-
-  /* Remove focus outline for mouse users (will be visible for keyboard users) */
-  *:focus {
-    outline: none;
-  }
-
-  /* Smooth transitions by default */
-  * {
-    transition-property: background-color, border-color, color, fill, stroke;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
+  
   button {
-    font-family: inherit;
+    @apply transition-all duration-200;
   }
+}
 
-  input,
-  textarea,
-  select {
-    font-family: inherit;
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 font-medium;
   }
+  
+  .btn-secondary {
+    @apply px-4 py-2 bg-slate-200 text-slate-900 rounded-lg hover:bg-slate-300 font-medium;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-slate-200 p-6;
+  }
+}
 
-  /* Utility animations */
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes slideInFromTop {
-    from {
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes slideInFromBottom {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes pulse {
-    0%, 100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.5;
-    }
-  }
-
-  .animate-fade-in {
-    animation: fadeIn 300ms ease-out;
-  }
-
-  .animate-slide-in-top {
-    animation: slideInFromTop 300ms ease-out;
-  }
-
-  .animate-slide-in-bottom {
-    animation: slideInFromBottom 300ms ease-out;
-  }
-
-  .animate-pulse-slow {
-    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
+/* Optional: Hero gradient */
+.hero-gradient {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
 }

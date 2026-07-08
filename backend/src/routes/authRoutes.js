@@ -6,9 +6,9 @@ import { successResponse } from "../utils/response.js";
 
 const router = express.Router();
 
-router.get("/google", passport.authenticate("google", { scope: ["profile", "email"] }));
+router.get("/auth/google", passport.authenticate("google", { scope: ["profile", "email"] }));
 
-router.get("/google/callback",
+router.get("/auth/google/callback",
   passport.authenticate("google", { failureRedirect: "/login", session: false }),
   (req, res) => {
     generateToken(res, req.user._id);
@@ -16,7 +16,7 @@ router.get("/google/callback",
   }
 );
 
-router.get("/me", 
+router.get("/auth/me", 
   protect, (req, res) => {
     successResponse({
       res,
@@ -26,7 +26,7 @@ router.get("/me",
   }
 );
 
-router.post("/logout", (req, res) => {
+router.post("/auth/logout", (req, res) => {
   res.cookie("token", "", {
     httpOnly: true,
     expires: new Date(0),
