@@ -3,20 +3,16 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    @apply font-sans;
+  }
+
   body {
-    @apply bg-slate-50 text-slate-900;
+    @apply bg-slate-50 text-slate-900 font-sans antialiased;
   }
-  
-  h1 {
-    @apply text-3xl font-bold;
-  }
-  
-  h2 {
-    @apply text-2xl font-semibold;
-  }
-  
-  button {
-    @apply transition-all duration-200;
+
+  table {
+    @apply w-full border-collapse;
   }
 }
 
@@ -24,17 +20,69 @@
   .btn-primary {
     @apply px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 font-medium;
   }
-  
+
   .btn-secondary {
     @apply px-4 py-2 bg-slate-200 text-slate-900 rounded-lg hover:bg-slate-300 font-medium;
   }
-  
+
   .card {
     @apply bg-white rounded-lg shadow-sm border border-slate-200 p-6;
   }
 }
 
-/* Optional: Hero gradient */
 .hero-gradient {
   background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+.modal-overlay {
+  @apply fixed inset-0 z-50 bg-black/50 px-4 py-6 backdrop-blur-sm;
+}
+
+.modal-panel {
+  @apply mx-auto w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Spinner animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
 }

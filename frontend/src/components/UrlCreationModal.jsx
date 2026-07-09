@@ -1,305 +1,198 @@
-import { useState } from "react";
-import Modal from "./Modal";
-import Input from "./Input";
-import Button from "./Button";
-import Badge from "./Badge";
-import { Copy, Check, Share2, QrCode } from "lucide-react";
-import { copyToClipboard } from "../utils/copyToClipboard";
+import { useState } from 'react';
+import { QRCodeSVG } from 'qrcode.react';
+import { X, Check, Copy, QrCode } from 'lucide-react';
 
-const UrlCreationModal = ({
-  isOpen,
-  onClose,
-  onSuccess,
-}) => {
-  const [step, setStep] = useState("form"); // form, success
-  const [longUrl, setLongUrl] = useState("");
-  const [expirationDate, setExpirationDate] = useState("");
-  const [generateQR, setGenerateQR] = useState(true);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [result, setResult] = useState(null);
+export function UrlCreationModal({ isOpen, onClose, onSubmit, isLoading = false }) {
+  const [longUrl, setLongUrl] = useState('');
+  const [expirationDate, setExpirationDate] = useState('');
+  const [generateQr, setGenerateQr] = useState(false);
+  const [shortUrl, setShortUrl] = useState(null);
+  const [error, setError] = useState(null);
   const [copied, setCopied] = useState(false);
 
-  const handleCreate = async (e) => {
-    e.preventDefault();
-    setError("");
+  const toFullShortUrl = (value) => {
+    if (!value) return '';
 
+    if (value.startsWith('http://') || value.startsWith('https://')) {
+      return value;
+    }
+
+    const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+    return `${apiBase}/${value.replace(/^\//, '')}`;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError(null);
+
+    // Basic validation
     if (!longUrl.trim()) {
-      setError("Please enter a URL");
+      setError('Please enter a URL');
       return;
     }
 
     try {
-      setLoading(true);
-      // Mock API call - replace with actual API
-      await new Promise((resolve) => setTimeout(resolve, 800));
-
-      const mockResult = {
-        shortUrl: "https://tinylink.co/" + Math.random().toString(36).substr(2, 6),
-        shortCode: Math.random().toString(36).substr(2, 6),
-        originalUrl: longUrl,
-        expirationDate: expirationDate,
-        qrCode: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect fill='white' width='200' height='200'/%3E%3C/svg%3E", // Placeholder
-      };
-
-      setResult(mockResult);
-      setStep("success");
-      onSuccess?.(mockResult);
+      const result = await onSubmit({
+        longUrl: longUrl.trim(),
+        expirationDate: expirationDate || null,
+        generateQr,
+      });
+      setShortUrl(toFullShortUrl(result.short_url || result.short_code));
     } catch (err) {
-      setError("Failed to create short URL");
-    } finally {
-      setLoading(false);
+      setError(err.message || 'Failed to create URL');
     }
   };
 
-  const handleCopy = async () => {
-    const success = await copyToClipboard(result.shortUrl);
-    if (success) {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
+  const handleCopy = () => {
+    navigator.clipboard.writeText(shortUrl);
+    setCopied(true);
+    setTimeout(() => setShortUrl(null), 2000); // Reset after copy
   };
 
-  const handleShare = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: "Check out this link",
-          text: `I shortened this URL: ${result.originalUrl}`,
-          url: result.shortUrl,
-        });
-      } catch (err) {
-        console.log("Share cancelled");
-      }
-    } else {
-      handleCopy();
-    }
-  };
-
-  const handleReset = () => {
-    setStep("form");
-    setLongUrl("");
-    setExpirationDate("");
-    setGenerateQR(true);
-    setError("");
-    setResult(null);
+  const handleClose = () => {
+    setLongUrl('');
+    setExpirationDate('');
+    setGenerateQr(false);
+    setShortUrl(null);
+    setError(null);
     setCopied(false);
     onClose();
   };
 
+  if (!isOpen) return null;
+
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={handleReset}
-      title={step === "form" ? "Create Short URL" : undefined}
-      size="md"
-    >
-      {step === "form" ? (
-        // Form State
-        <form onSubmit={handleCreate} className="space-y-6">
-          {/* Long URL Input */}
-          <Input
-            label="Long URL"
-            value={longUrl}
-            onChange={(e) => setLongUrl(e.target.value)}
-            placeholder="https://example.com/very/long/url"
-            type="url"
-            required
-            error={error && !longUrl.trim() ? error : ""}
-          />
+    <div className="modal-overlay flex items-center justify-center">
+      <div className="modal-panel animate-slide-in">
+        {/* Header */}
+        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+          <h2 className="text-xl font-bold">Create Short URL</h2>
+          <button
+            onClick={handleClose}
+            className="rounded-lg p-1 hover:bg-slate-100"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
 
-          {/* Expiration Date */}
-          <Input
-            label="Expiration Date (Optional)"
-            value={expirationDate}
-            onChange={(e) => setExpirationDate(e.target.value)}
-            type="date"
-          />
-
-          {/* QR Code Toggle */}
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setGenerateQR(!generateQR)}
-              className={`
-                relative
-                inline-flex
-                h-6
-                w-11
-                items-center
-                rounded-full
-                transition-colors
-                ${generateQR ? "bg-primary-600" : "bg-gray-300"}
-              `}
-            >
-              <span
-                className={`
-                  inline-block
-                  h-4
-                  w-4
-                  transform
-                  rounded-full
-                  bg-white
-                  transition-transform
-                  ${generateQR ? "translate-x-6" : "translate-x-1"}
-                `}
-              />
-            </button>
-            <label className="text-sm font-medium text-gray-700">
-              Generate QR Code
-            </label>
-          </div>
-
-          {/* Error Message */}
-          {error && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
-              <p className="text-red-700 text-sm">{error}</p>
-            </div>
-          )}
-
-          {/* Footer Buttons */}
-          <div className="flex gap-3 justify-end pt-4 border-t border-gray-200">
-            <Button
-              type="button"
-              variant="ghost"
-              size="md"
-              onClick={handleReset}
-            >
-              Cancel
-            </Button>
-            <Button
-              type="submit"
-              variant="primary"
-              size="md"
-              disabled={loading}
-            >
-              {loading ? "Creating..." : "Create Short URL"}
-            </Button>
-          </div>
-        </form>
-      ) : (
-        // Success State
-        <div className="space-y-6 text-center">
-          {/* Success Checkmark */}
-          <div className="flex justify-center">
-            <div className="
-              relative
-              w-20
-              h-20
-              flex
-              items-center
-              justify-center
-              animate-pulse
-            ">
-              <div className="
-                absolute
-                inset-0
-                bg-green-100
-                rounded-full
-                animate-ping
-                opacity-75
-              "/>
-              <div className="
-                relative
-                w-20
-                h-20
-                bg-green-100
-                rounded-full
-                flex
-                items-center
-                justify-center
-              ">
-                <Check className="text-green-600" size={40} />
+        {/* Success state */}
+        {shortUrl ? (
+          <div className="p-6">
+            <div className="text-center mb-6">
+              <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Check className="w-6 h-6 text-green-600" />
               </div>
+              <h3 className="text-lg font-semibold mb-2">Success!</h3>
+              <p className="text-slate-600 text-sm mb-4">Your short URL is ready</p>
             </div>
-          </div>
 
-          {/* Success Message */}
-          <div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-2">
-              Link Created!
-            </h3>
-            <p className="text-gray-600">
-              Your short URL is ready to share
-            </p>
-          </div>
+            <div className="bg-slate-50 p-4 rounded-lg mb-6">
+              <p className="text-xs text-slate-500 mb-2">Short URL:</p>
+              <p className="font-mono text-sm font-semibold break-all">{shortUrl}</p>
+            </div>
 
-          {/* Short URL Display */}
-          <div className="bg-primary-50 border border-primary-200 rounded-lg p-6">
-            <p className="text-sm text-primary-700 font-medium mb-2">
-              Your Short URL
-            </p>
-            <div className="flex items-center gap-2 justify-between">
-              <a
-                href={result.shortUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="
-                  font-mono
-                  text-lg
-                  font-semibold
-                  text-primary-900
-                  break-all
-                  hover:text-primary-700
-                  transition-colors
-                "
-              >
-                {result.shortUrl}
-              </a>
+            {generateQr && (
+              <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4">
+                <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-900">
+                  <QrCode className="h-4 w-4 text-primary" />
+                  QR Code
+                </div>
+                <div className="flex justify-center rounded-xl bg-slate-50 p-4">
+                  <QRCodeSVG value={shortUrl} size={164} includeMargin level="M" />
+                </div>
+              </div>
+            )}
+
+            <div className="flex gap-3">
               <button
                 onClick={handleCopy}
-                className="
-                  p-2
-                  hover:bg-primary-100
-                  rounded-lg
-                  transition-colors
-                  flex-shrink-0
-                "
-                title="Copy to clipboard"
+                className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 font-medium text-white hover:bg-primary/90"
               >
-                {copied ? (
-                  <Check className="text-green-600" size={20} />
-                ) : (
-                  <Copy className="text-primary-600" size={20} />
-                )}
+                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                {copied ? 'Copied' : 'Copy URL'}
+              </button>
+              <button
+                onClick={() => {
+                  handleClose();
+                  // Optionally redirect to dashboard
+                }}
+                className="flex-1 rounded-lg bg-slate-200 px-4 py-2 font-medium text-slate-900 hover:bg-slate-300"
+              >
+                Done
               </button>
             </div>
-            {copied && (
-              <p className="text-xs text-green-600 mt-2">Copied to clipboard!</p>
-            )}
           </div>
-
-          {/* QR Code Preview */}
-          {generateQR && (
-            <div className="bg-gray-100 rounded-lg p-6 flex justify-center">
-              <div className="w-32 h-32 bg-white border-2 border-gray-300 rounded-lg flex items-center justify-center">
-                <QrCode className="text-gray-400" size={40} />
-              </div>
+        ) : (
+          /* Form state */
+          <form onSubmit={handleSubmit} className="space-y-4 p-6">
+            {/* Long URL Input */}
+            <div>
+              <label className="block text-sm font-medium text-slate-900 mb-2">
+                Your URL
+              </label>
+              <input
+                type="url"
+                value={longUrl}
+                onChange={(e) => setLongUrl(e.target.value)}
+                placeholder="https://example.com/long-path"
+                className="w-full rounded-lg border border-slate-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/50"
+              />
             </div>
-          )}
 
-          {/* Action Buttons */}
-          <div className="flex gap-3 justify-center pt-4 border-t border-gray-200">
-            <Button
-              variant="outline"
-              size="md"
-              onClick={handleShare}
-            >
-              <Share2 size={18} className="mr-2" />
-              Share
-            </Button>
-            <Button
-              variant="primary"
-              size="md"
-              onClick={handleReset}
-            >
-              Create Another
-            </Button>
-          </div>
-        </div>
-      )}
-    </Modal>
+            {/* Expiration Date */}
+            <div>
+              <label className="block text-sm font-medium text-slate-900 mb-2">
+                Expiration Date (optional)
+              </label>
+              <input
+                type="date"
+                value={expirationDate}
+                onChange={(e) => setExpirationDate(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/50"
+              />
+            </div>
+
+            {/* QR Code Toggle */}
+            <div className="flex items-center gap-3">
+              <input
+                type="checkbox"
+                id="generateQr"
+                checked={generateQr}
+                onChange={(e) => setGenerateQr(e.target.checked)}
+                className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary"
+              />
+              <label htmlFor="generateQr" className="text-sm font-medium text-slate-900">
+                Generate QR Code
+              </label>
+            </div>
+
+            {/* Error message */}
+            {error && (
+              <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
+                <p className="text-sm text-red-800">{error}</p>
+              </div>
+            )}
+
+            {/* Actions */}
+            <div className="flex gap-3 pt-4">
+              <button
+                type="button"
+                onClick={handleClose}
+                className="flex-1 rounded-lg bg-slate-200 px-4 py-2 font-medium text-slate-900 hover:bg-slate-300"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="flex-1 rounded-lg bg-primary px-4 py-2 font-medium text-white hover:bg-primary/90 disabled:opacity-50"
+              >
+                {isLoading ? 'Creating...' : 'Create Short URL'}
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
   );
-};
-
-export default UrlCreationModal;
+}

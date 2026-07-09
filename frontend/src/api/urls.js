@@ -7,21 +7,27 @@ export const urlsAPI = {
       long_url: longUrl,
       expiration_date: expirationDate,
     });
-    return response.data;
+    return response.data; // Expect { short_code, long_url, created_at, ... }
   },
 
-  // Get user's URLs
+  // Get user's URLs with click counts
   getMyUrls: async () => {
     const response = await client.get('/my');
-    return response.data;
+    return response.data; // Expect { urls: [...] }
   },
 
   // Stream analytics for a short code (SSE)
   streamAnalytics: (shortCode) => {
     const token = localStorage.getItem('authToken');
+    const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
+    
     return new EventSource(
-      `${import.meta.env.VITE_API_BASE_URL}/analytics/stream/${shortCode}`,
-      { headers: { Authorization: `Bearer ${token}` } }
+      `${apiBase}/analytics/stream/${shortCode}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
     );
   },
 

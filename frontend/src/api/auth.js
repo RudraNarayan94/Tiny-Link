@@ -1,18 +1,32 @@
 import client from './client';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+
 export const authAPI = {
   // Redirect user to Google login
   redirectToGoogle: () => {
-    window.location.href = `${import.meta.env.VITE_API_BASE_URL}/auth/google`;
+    const redirectUri = `${window.location.origin}/auth/callback`;
+    const params = new URLSearchParams({
+      client_id: GOOGLE_CLIENT_ID,
+      redirect_uri: redirectUri,
+      response_type: 'code',
+      scope: 'openid email profile',
+    });
+    window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?${params}`;
   },
 
-  // Called after Google redirects back to /auth/callback
+  // Exchange Google code for our token
   handleGoogleCallback: async (code) => {
-    const response = await client.post('/auth/google/callback', { code });
-    return response.data; // Should return { token, user }
+    const redirectUri = `${window.location.origin}/auth/callback`;
+    const response = await client.post('/auth/google/callback', {
+      code,
+      redirect_uri: redirectUri,
+    });
+    return response.data; // { token, user }
   },
 
-  // Fetch current user profile (to verify token)
+  // Fetch current user profile
   getMe: async () => {
     const response = await client.get('/auth/me');
     return response.data;
@@ -20,6 +34,10 @@ export const authAPI = {
 
   // Logout
   logout: async () => {
-    await client.post('/auth/logout');
+    try {
+      await client.post('/auth/logout');
+    } catch (err) {
+      console.error('Logout error:', err);
+    }
   },
 };
