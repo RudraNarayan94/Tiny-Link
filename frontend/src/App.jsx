@@ -4,7 +4,6 @@ import { MainLayout } from './layouts/MainLayout';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { Home } from './pages/Home';
 import { Login } from './pages/Login';
-import { GoogleCallback } from './pages/GoogleCallback';
 import { Dashboard } from './pages/Dashboard';
 
 function AppRoutes() {
@@ -13,7 +12,6 @@ function AppRoutes() {
       <Routes>
         <Route path="/home" element={<Home />} />
         <Route path="/login" element={<Login />} />
-        {/* <Route path="/auth/callback" element={<GoogleCallback />} /> */}
         <Route
           path="/dashboard"
           element={
