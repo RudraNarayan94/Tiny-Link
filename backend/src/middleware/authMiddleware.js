@@ -7,7 +7,7 @@ import AppError from "../utils/appError.js";
 export const protect = asyncHandler(async (req, res, next) => {
   let token;
 
-  token = req.cookies.token;
+  token = req.cookies?.token || req.headers.authorization?.replace("Bearer ", "");
 
   if (token) {
     try {
