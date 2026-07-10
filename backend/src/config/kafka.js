@@ -8,10 +8,13 @@ import env from "./env.js";
 
 const kafka = new Kafka({
   clientId: "tinylink-app",
-  brokers: [process.env.KAFKA_BROKER], // Just the host:port
-  ssl: true,
+  brokers: [process.env.KAFKA_BROKER],
+  ssl: {
+    rejectUnauthorized: true,
+    ca: [process.env.KAFKA_CA_CERT],
+  },
   sasl: {
-    mechanism: process.env.KAFKA_SASL_MECHANISM || 'plain',
+    mechanism: 'plain',
     username: process.env.KAFKA_USERNAME,
     password: process.env.KAFKA_PASSWORD,
   },
