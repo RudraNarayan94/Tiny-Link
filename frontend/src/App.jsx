@@ -13,7 +13,7 @@ function AppRoutes() {
       <Routes>
         <Route path="/home" element={<Home />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/auth/callback" element={<GoogleCallback />} />
+        {/* <Route path="/auth/callback" element={<GoogleCallback />} /> */}
         <Route
           path="/dashboard"
           element={
