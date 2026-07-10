@@ -4,8 +4,8 @@ export const urlsAPI = {
   // Create short URL
   createUrl: async (longUrl, expirationDate) => {
     const response = await client.post('/', {
-      long_url: longUrl,
-      expiration_date: expirationDate,
+      longUrl: longUrl,
+      ttlDays: expirationDate,
     });
     return response.data; // Expect { short_code, long_url, created_at, ... }
   },
