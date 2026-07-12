@@ -98,27 +98,6 @@ export function Home() {
         </div>
       </section>
 
-      {/* CTA */}
-      {!isAuthenticated && (
-        <section className="hero-gradient py-20 text-white">
-          <div className="max-w-3xl mx-auto px-6 text-center">
-            <h2 className="text-3xl font-bold mb-4">
-              Ready to get started?
-            </h2>
-
-            <p className="text-lg text-white/90 mb-8">
-              Join thousands of users shortening links and tracking analytics.
-            </p>
-
-            <Link
-              to="/login"
-              className="inline-flex items-center rounded-lg bg-white px-8 py-3 font-semibold text-indigo-600 transition hover:bg-gray-100"
-            >
-              Sign in with Google
-            </Link>
-          </div>
-        </section>
-      )}
     </div>
   );
 }
