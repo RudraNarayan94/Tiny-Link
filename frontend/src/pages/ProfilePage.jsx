@@ -35,7 +35,7 @@ const ProfilePage = () => {
             shortUrl: "https://tinylink.co/abc123",
             shortCode: "abc123",
             createdAt: "2024-01-15",
-            expirationDate: "2025-01-15",
+            expiresAt: "2025-01-15",
             clickCount: 1250,
             status: "active",
             lastAccessedAt: "2024-01-18",
@@ -46,7 +46,7 @@ const ProfilePage = () => {
             shortUrl: "https://tinylink.co/xyz789",
             shortCode: "xyz789",
             createdAt: "2024-01-10",
-            expirationDate: null,
+            expiresAt: null,
             clickCount: 3421,
             status: "active",
             lastAccessedAt: "2024-01-18",
@@ -57,7 +57,7 @@ const ProfilePage = () => {
             shortUrl: "https://tinylink.co/pqr456",
             shortCode: "pqr456",
             createdAt: "2024-01-05",
-            expirationDate: "2024-01-20",
+            expiresAt: "2024-01-20",
             clickCount: 542,
             status: "expired",
             lastAccessedAt: "2024-01-15",
@@ -74,7 +74,7 @@ const ProfilePage = () => {
   }, []);
 
   const handleCopy = async (url) => {
-    const success = await copyToClipboard(url.shortUrl);
+    const success = await copyToClipboard(url?.shorCode);
     if (success) {
       alert("Copied to clipboard!");
     }
@@ -99,7 +99,7 @@ const ProfilePage = () => {
         shortUrl: newUrl.shortUrl,
         shortCode: newUrl.shortCode,
         createdAt: new Date().toISOString().split("T")[0],
-        expirationDate: newUrl.expirationDate || null,
+        expiresAt: newUrl.expiresAt || null,
         clickCount: 0,
         status: "active",
         lastAccessedAt: null,
@@ -112,7 +112,7 @@ const ProfilePage = () => {
     { key: "originalUrl", label: "Original URL", width: "25%" },
     { key: "shortUrl", label: "Short URL", width: "20%" },
     { key: "createdAt", label: "Created", width: "15%" },
-    { key: "expirationDate", label: "Expires", width: "15%" },
+    { key: "expiresAt", label: "Expires", width: "15%" },
     { key: "clickCount", label: "Clicks", width: "10%" },
     { key: "status", label: "Status", width: "10%" },
     { key: "actions", label: "Actions", width: "5%" },
@@ -150,9 +150,9 @@ const ProfilePage = () => {
       return new Date(row.createdAt).toLocaleDateString();
     }
 
-    if (key === "expirationDate") {
-      return row.expirationDate
-        ? new Date(row.expirationDate).toLocaleDateString()
+    if (key === "expiresAt") {
+      return row.expiresAt
+        ? new Date(row.expiresAt).toLocaleDateString()
         : "Never";
     }
 

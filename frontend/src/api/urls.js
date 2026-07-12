@@ -2,12 +2,12 @@ import client from './client';
 
 export const urlsAPI = {
   // Create short URL
-  createUrl: async (longUrl, expirationDate) => {
+  createUrl: async (longUrl, expiresAt) => {
     const response = await client.post('/', {
       longUrl: longUrl,
-      ttlDays: expirationDate,
+      expiresAt: expiresAt,
     });
-    return response.data; // Expect { short_code, long_url, created_at, ... }
+    return response.data;
   },
 
   // Get user's URLs with click counts

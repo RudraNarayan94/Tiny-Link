@@ -9,7 +9,7 @@ class UrlService {
     this.urlCache = new UrlCache();
   }
 
-  async createShortUrl(longUrl, ttlDays = null, ownerId = null) {
+  async createShortUrl(longUrl, expiresAt = null, ownerId = null) {
     //Deduplication check for unowned links
     if (!ownerId) {
       const existingUrl = await this.urlRepository.findByLongUrl(longUrl);
@@ -22,9 +22,12 @@ class UrlService {
       }
     }
 
-    let expiresAt = null;
-    if (ttlDays) {
-      expiresAt = new Date(Date.now() + ttlDays * 24 * 60 * 60 * 1000);
+    let expiry = null;
+    if (expiresAt) {
+      expiry = new Date(expiresAt);
+      if (isNaN(expiry.getTime())) {
+        throw new Error("Invalid expiration date");
+      }
     }
 
     // Create Mongo document

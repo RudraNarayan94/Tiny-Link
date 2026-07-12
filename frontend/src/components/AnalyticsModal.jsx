@@ -4,11 +4,11 @@ import { useUrlAnalytics } from '../hooks/useUrlAnalytics';
 
 export function AnalyticsModal({ isOpen, onClose, url }) {
   const [copied, setCopied] = useState(false);
-  const { clicks, recentClicks, error } = useUrlAnalytics(url?.short_code);
+  const { clicks, recentClicks, error } = useUrlAnalytics(url?.shortCode);
 
   if (!isOpen || !url) return null;
 
-  const fullShortUrl = `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'}/${url.short_code}`;
+  const fullShortUrl = `${import.meta.env.VITE_API_SERVER_URL || 'http://localhost:8000'}/${url.shortCode}`;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(fullShortUrl);
@@ -59,12 +59,12 @@ export function AnalyticsModal({ isOpen, onClose, url }) {
           <div>
             <p className="text-xs font-medium text-slate-500 mb-2">Original URL</p>
             <a
-              href={url.long_url}
+              href={url.longUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary hover:underline text-sm break-all"
             >
-              {url.long_url}
+              {url.longUrl}
             </a>
           </div>
 
@@ -77,7 +77,7 @@ export function AnalyticsModal({ isOpen, onClose, url }) {
             <div className="p-4 bg-slate-50 rounded-lg">
               <p className="text-xs text-slate-500 mb-1">Created</p>
               <p className="text-sm font-semibold">
-                {new Date(url.created_at).toLocaleDateString()}
+                {new Date(url.createdAt).toLocaleDateString()}
               </p>
             </div>
           </div>
@@ -97,10 +97,10 @@ export function AnalyticsModal({ isOpen, onClose, url }) {
             ) : (
               <div className="space-y-2">
                 {recentClicks.map((click) => (
-                  <div key={click.id} className="p-3 bg-slate-50 rounded text-sm">
-                    <p className="text-xs text-slate-500">{click.timestamp}</p>
-                    <p className="font-medium text-slate-900">{click.device}</p>
-                    <p className="text-xs text-slate-600">{click.ip}</p>
+                  <div key={click?.id} className="p-3 bg-slate-50 rounded text-sm">
+                    <p className="text-xs text-slate-500">{click?.timestamp}</p>
+                    <p className="font-medium text-slate-900">{click?.device}</p>
+                    <p className="text-xs text-slate-600">{click?.ip}</p>
                   </div>
                 ))}
               </div>

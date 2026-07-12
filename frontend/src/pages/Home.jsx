@@ -23,7 +23,7 @@ export function Home() {
     try {
       const result = await urlsAPI.createUrl(
         formData.longUrl,
-        formData.expirationDate
+        formData.expiresAt
       );
       return result;
     } finally {

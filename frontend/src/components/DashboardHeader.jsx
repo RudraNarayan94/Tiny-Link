@@ -11,7 +11,7 @@ export function DashboardHeader({ onCreateClick, totalUrls = 0, totalClicks = 0 
         <div className="flex justify-between items-start mb-8">
           <div>
             <h1 className="text-4xl font-bold mb-2">Dashboard</h1>
-            <p className="text-white/90">Welcome back, {user?.email}</p>
+            <p className="text-white/90">Welcome back, {user?.name}</p>
           </div>
           <button
             onClick={onCreateClick}

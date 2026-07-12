@@ -4,7 +4,7 @@ import { X, Check, Copy, QrCode } from 'lucide-react';
 
 export function UrlCreationModal({ isOpen, onClose, onSubmit, isLoading = false }) {
   const [longUrl, setLongUrl] = useState('');
-  const [expirationDate, setExpirationDate] = useState('');
+  const [expiresAt, setexpiresAt] = useState('');
   const [generateQr, setGenerateQr] = useState(false);
   const [shortUrl, setShortUrl] = useState(null);
   const [error, setError] = useState(null);
@@ -17,7 +17,7 @@ export function UrlCreationModal({ isOpen, onClose, onSubmit, isLoading = false 
       return value;
     }
 
-    const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+    const apiBase = import.meta.env.VITE_API_SERVER_URL || 'http://localhost:8000';
     return `${apiBase}/${value.replace(/^\//, '')}`;
   };
 
@@ -34,10 +34,10 @@ export function UrlCreationModal({ isOpen, onClose, onSubmit, isLoading = false 
     try {
       const result = await onSubmit({
         longUrl: longUrl.trim(),
-        expirationDate: expirationDate || null,
+        expiresAt: expiresAt || null,
         generateQr,
       });
-      setShortUrl(toFullShortUrl(result.short_url || result.short_code));
+      setShortUrl(toFullShortUrl(result.shortCode));
     } catch (err) {
       setError(err.message || 'Failed to create URL');
     }
@@ -51,7 +51,7 @@ export function UrlCreationModal({ isOpen, onClose, onSubmit, isLoading = false 
 
   const handleClose = () => {
     setLongUrl('');
-    setExpirationDate('');
+    setexpiresAt('');
     setGenerateQr(false);
     setShortUrl(null);
     setError(null);
@@ -146,8 +146,8 @@ export function UrlCreationModal({ isOpen, onClose, onSubmit, isLoading = false 
               </label>
               <input
                 type="date"
-                value={expirationDate}
-                onChange={(e) => setExpirationDate(e.target.value)}
+                value={expiresAt}
+                onChange={(e) => setexpiresAt(e.target.value)}
                 className="w-full rounded-lg border border-slate-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/50"
               />
             </div>

@@ -8,7 +8,7 @@ export function UrlTable({
   isLoading = false,
 }) {
   const [copiedId, setCopiedId] = useState(null);
-  const apiBase = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+  const apiBase = import.meta.env.VITE_API_SERVER_URL || "http://localhost:8000";
 
   const handleCopy = async (shortCode) => {
     try {
@@ -45,7 +45,7 @@ export function UrlTable({
       <div className="space-y-4 md:hidden">
         {urls.map((url) => (
           <div
-            key={url.short_code}
+            key={url.shortCode}
             onClick={() => onAnalytics(url)}
             className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-slate-300 hover:shadow-md"
           >
@@ -53,35 +53,35 @@ export function UrlTable({
               <div>
                 <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Short URL</p>
                 <code className="mt-1 block font-mono text-sm font-semibold text-indigo-600">
-                  {url.short_code}
+                  {url.shortCode}
                 </code>
               </div>
               <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
-                {url.expiration_date ? 'Expiring' : 'Active'}
+                {url.expiresAt ? 'Expiring' : 'Active'}
               </span>
             </div>
 
             <a
-              href={url.long_url}
+              href={url.longUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               className="mb-4 block break-all text-sm text-slate-600 hover:text-indigo-600 hover:underline"
             >
-              {url.long_url}
+              {url.longUrl}
             </a>
 
             <div className="grid grid-cols-2 gap-3 text-sm text-slate-600">
               <div>
                 <p className="text-xs text-slate-500">Created</p>
                 <p className="font-medium text-slate-900">
-                  {url.created_at ? new Date(url.created_at).toLocaleDateString() : '—'}
+                  {url.createdAt ? new Date(url.createdAt).toLocaleDateString() : '—'}
                 </p>
               </div>
               <div>
                 <p className="text-xs text-slate-500">Expires</p>
                 <p className="font-medium text-slate-900">
-                  {url.expiration_date ? new Date(url.expiration_date).toLocaleDateString() : 'Never'}
+                  {url.expiresAt ? new Date(url.expiresAt).toLocaleDateString() : 'Never'}
                 </p>
               </div>
             </div>
@@ -91,11 +91,11 @@ export function UrlTable({
                 title="Copy URL"
                 onClick={(e) => {
                   e.stopPropagation();
-                  handleCopy(url.short_code);
+                  handleCopy(url.shortCode);
                 }}
                 className="rounded-lg p-2 transition-colors hover:bg-slate-100"
               >
-                {copiedId === url.short_code ? (
+                {copiedId === url.shortCode ? (
                   <Check className="h-4 w-4 text-green-600" />
                 ) : (
                   <Copy className="h-4 w-4 text-slate-600" />
@@ -118,7 +118,7 @@ export function UrlTable({
                 disabled={isLoading}
                 onClick={(e) => {
                   e.stopPropagation();
-                  handleDelete(url.short_code);
+                  handleDelete(url.shortCode);
                 }}
                 className="rounded-lg p-2 transition-colors hover:bg-red-100 disabled:opacity-50"
               >
@@ -154,37 +154,37 @@ export function UrlTable({
         <tbody>
           {urls.map((url) => (
             <tr
-              key={url.short_code}
+              key={url.shortCode}
               onClick={() => onAnalytics(url)}
               className="cursor-pointer border-b border-slate-200 transition-colors hover:bg-slate-50"
             >
               <td className="px-4 py-4">
                 <code className="font-mono text-sm font-semibold text-indigo-600">
-                  {url.short_code}
+                  {url.shortCode}
                 </code>
               </td>
 
               <td className="px-4 py-4">
                 <a
-                  href={url.long_url}
+                  href={url.longUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
                   className="block max-w-xs truncate text-sm text-slate-600 hover:text-indigo-600 hover:underline"
                 >
-                  {url.long_url}
+                  {url.longUrl}
                 </a>
               </td>
 
               <td className="px-4 py-4 text-sm text-slate-600">
-                {url.created_at
-                  ? new Date(url.created_at).toLocaleDateString()
+                {url.createdAt
+                  ? new Date(url.createdAt).toLocaleDateString()
                   : "—"}
               </td>
 
               <td className="px-4 py-4 text-sm text-slate-600">
-                {url.expiration_date
-                  ? new Date(url.expiration_date).toLocaleDateString()
+                {url.expiresAt
+                  ? new Date(url.expiresAt).toLocaleDateString()
                   : "Never"}
               </td>
 
@@ -194,11 +194,11 @@ export function UrlTable({
                     title="Copy URL"
                     onClick={(e) => {
                       e.stopPropagation();
-                      handleCopy(url.short_code);
+                      handleCopy(url.shortCode);
                     }}
                     className="rounded-lg p-2 transition-colors hover:bg-slate-200"
                   >
-                    {copiedId === url.short_code ? (
+                    {copiedId === url.shortCode ? (
                       <Check className="h-4 w-4 text-green-600" />
                     ) : (
                       <Copy className="h-4 w-4 text-slate-600" />
@@ -221,7 +221,7 @@ export function UrlTable({
                     disabled={isLoading}
                     onClick={(e) => {
                       e.stopPropagation();
-                      handleDelete(url.short_code);
+                      handleDelete(url.shortCode);
                     }}
                     className="rounded-lg p-2 transition-colors hover:bg-red-100 disabled:opacity-50"
                   >

@@ -42,7 +42,7 @@ export function Dashboard() {
     try {
       const result = await urlsAPI.createUrl(
         formData.longUrl,
-        formData.expirationDate
+        formData.expiresAt
       );
       setUrls((prev) => [result, ...prev]); // Add new URL to top
       setIsModalOpen(false);
@@ -58,7 +58,7 @@ export function Dashboard() {
     setIsDeleting(true);
     try {
       await urlsAPI.deleteUrl(shortCode);
-      setUrls((prev) => prev.filter((url) => url.short_code !== shortCode));
+      setUrls((prev) => prev.filter((url) => url.shortCode !== shortCode));
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to delete URL');
     } finally {
@@ -72,7 +72,7 @@ export function Dashboard() {
   };
 
   // Calculate stats
-  const totalClicks = urls.reduce((sum, url) => sum + (url.clicks || 0), 0);
+  const totalClicks = urls.reduce((sum, url) => sum + (url.clickCount || 0), 0);
 
   return (
     <div className="min-h-screen bg-slate-50">

@@ -4,9 +4,10 @@ export const createUrlSchema = z.object({
   longUrl: z
     .string()
     .url("Please provide a valid URL"),
-  ttlDays: z
-    .number()
-    .int()
-    .positive()
-    .optional(),
+
+  expiresAt: z
+    .string()
+    .datetime("Please provide a valid ISO date")
+    .optional()
+    .nullable(),
 });

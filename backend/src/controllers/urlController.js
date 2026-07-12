@@ -14,10 +14,10 @@ class UrlController {
     asyncHandler(async (req, res) => {
       // validate request body
       const validatedData = createUrlSchema.parse(req.body);
-      const { longUrl, ttlDays } = validatedData;
+      const { longUrl, expiresAt } = validatedData;
       const result = await this.urlService.createShortUrl(
         longUrl,
-        ttlDays,
+        expiresAt,
         req.user._id
       );
 

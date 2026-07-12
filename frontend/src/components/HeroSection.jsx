@@ -25,7 +25,7 @@ export function HeroSection({ isAuthenticated, onCreateClick }) {
             to="/login"
             className="inline-block px-8 py-3 bg-white text-primary font-semibold rounded-lg hover:bg-white/90 transition-colors text-lg"
           >
-            Start Shortening
+            Login to Start
           </Link>
         )}
       </div>
